@@ -21,12 +21,13 @@ export default function Plates() {
 
   const list = useMemo(() => plates.filter((p) => {
     const c = clients.find((cl) => cl.id === p.clientId);
-    return [p.code, p.description, c?.name].some((v) => (v ?? "").toLowerCase().includes(q.toLowerCase()));
+return [p.plate, p.description, c?.name]
+  .some((v) => (v ?? "").toLowerCase().includes(q.toLowerCase()));
   }), [plates, clients, q]);
 
   const save = () => {
     if (!code.trim() || !clientId) return toast.error("Código e cliente são obrigatórios");
-    store.setPlates([{ id: uid(), code: code.trim(), description: desc.trim(), clientId, createdAt: new Date().toISOString() }, ...plates]);
+    store.setPlates([{ id: uid(), plate: code.trim(),description: desc.trim(), clientId, createdAt: new Date().toISOString() }, ...plates]);
     toast.success("Placa cadastrada");
     setCode(""); setDesc(""); setClientId(""); setOpen(false);
   };
@@ -76,7 +77,7 @@ export default function Plates() {
         <table className="w-full text-sm">
           <thead className="bg-muted/60">
             <tr className="text-left">
-              <th className="px-4 py-2.5 font-medium">Código</th>
+              <th className="px-4 py-2.5 font-medium">Placa</th>
               <th className="px-4 py-2.5 font-medium">Descrição</th>
               <th className="px-4 py-2.5 font-medium hidden sm:table-cell">Cliente</th>
               <th className="px-4 py-2.5 w-12"></th>
@@ -87,7 +88,7 @@ export default function Plates() {
               const c = clients.find((cl) => cl.id === p.clientId);
               return (
                 <tr key={p.id} className="border-t">
-                  <td className="px-4 py-2.5 font-medium">{p.code}</td>
+                  <td className="px-4 py-2.5 font-medium">{p.plate}</td>
                   <td className="px-4 py-2.5 text-muted-foreground">{p.description || "—"}</td>
                   <td className="px-4 py-2.5 hidden sm:table-cell">{c?.name ?? "—"}</td>
                   <td className="px-2 py-2"><Button size="icon" variant="ghost" onClick={() => remove(p.id)}><Trash2 /></Button></td>

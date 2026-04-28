@@ -22,7 +22,7 @@ export interface Client {
 
 export interface Plate {
   id: string;
-  code: string;
+  plate: string;
   description: string;
   clientId: string;
   createdAt: string;

@@ -12,7 +12,6 @@ function useStoreSlice<T>(getter: () => T): [T, () => void] {
       window.removeEventListener("pp:store-update", handler);
       window.removeEventListener("storage", handler);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return [value, () => setValue(getter())];
 }

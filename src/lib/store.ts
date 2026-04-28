@@ -29,19 +29,19 @@ export const store = {
   getUsers: () => read<User[]>(KEYS.users, []),
   setUsers: (u: User[]) => write(KEYS.users, u),
 
-  // Clients
+  // Clientes
   getClients: () => read<Client[]>(KEYS.clients, []),
   setClients: (c: Client[]) => write(KEYS.clients, c),
 
-  // Plates
+  // Placas
   getPlates: () => read<Plate[]>(KEYS.plates, []),
   setPlates: (p: Plate[]) => write(KEYS.plates, p),
 
-  // Deliveries
+  // entregas
   getDeliveries: () => read<Delivery[]>(KEYS.deliveries, []),
   setDeliveries: (d: Delivery[]) => write(KEYS.deliveries, d),
 
-  // Session
+  // Sessão
   getSession: () => read<User | null>(KEYS.session, null),
   setSession: (u: User | null) => write(KEYS.session, u),
 
@@ -66,12 +66,12 @@ export function seedIfEmpty() {
 
   const clients: Client[] = [
     {
-      id: "c1", type: "PJ", name: "Mercado Bom Preço LTDA", document: "12.345.678/0001-90",
+      id: "c1", type: "PJ", name: "Mecanica Jeremias", document: "12.345.678/0001-90",
       address: "Av. Paulista, 1500", city: "São Paulo - SP", phone: "(11) 4002-8922",
       createdAt: new Date().toISOString(),
     },
     {
-      id: "c2", type: "PJ", name: "Padaria Estrela", document: "98.765.432/0001-10",
+      id: "c2", type: "PJ", name: "concessionária Estrela", document: "98.765.432/0001-10",
       address: "Rua das Flores, 230", city: "São Paulo - SP", phone: "(11) 3322-1100",
       createdAt: new Date().toISOString(),
     },
@@ -87,15 +87,15 @@ export function seedIfEmpty() {
     },
   ];
 
-  const plates: Plate[] = [
-    { id: "p1", code: "PL-0001", description: "Placa fachada 2x1m", clientId: "c1", createdAt: "" },
-    { id: "p2", code: "PL-0002", description: "Placa luminosa", clientId: "c1", createdAt: "" },
-    { id: "p3", code: "PL-0003", description: "Placa indicativa", clientId: "c2", createdAt: "" },
-    { id: "p4", code: "PL-0004", description: "Placa fachada", clientId: "c3", createdAt: "" },
-    { id: "p5", code: "PL-0005", description: "Totem 3m", clientId: "c4", createdAt: "" },
-    { id: "p6", code: "PL-0006", description: "Placa de preço", clientId: "c4", createdAt: "" },
-    { id: "p7", code: "PL-0007", description: "Placa de preço B", clientId: "c4", createdAt: "" },
-  ].map((p) => ({ ...p, createdAt: new Date().toISOString() }));
+ const plates: Plate[] = [
+  { id: "p1", plate: "BRA2E45", description: "Dianteiro", clientId: "c1", createdAt: "" },
+  { id: "p2", plate: "QWE-1938", description: "Traseiro", clientId: "c1", createdAt: "" },
+  { id: "p3", plate: "XYZ9A12", description: "Ambos", clientId: "c2", createdAt: "" },
+  { id: "p4", plate: "JKL-4576", description: "Ambos", clientId: "c3", createdAt: "" },
+  { id: "p5", plate: "MNO3B895", description: "Traseiro", clientId: "c4", createdAt: "" },
+  { id: "p6", plate: "HGT-6201", description: "Dianteiro", clientId: "c4", createdAt: "" },
+  { id: "p7", plate: "HKT-6545", description: "Traseiro", clientId: "c4", createdAt: "" },
+].map((p) => ({ ...p, createdAt: new Date().toISOString() }));
 
   const deliveries: Delivery[] = [
     { id: "d1", clientId: "c1", plateIds: ["p1", "p2"], date: todayPlus(0), driverIds: ["u_d1", "u_d2"], status: "pending", createdAt: new Date().toISOString() },
